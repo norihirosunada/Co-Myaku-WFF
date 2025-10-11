@@ -4,7 +4,7 @@
   <!-- 既存のテーマ設定は残しています（必要なければ UserConfigurations ごと削除可） -->
   <UserConfigurations>
     <ColorConfiguration id="themeColor" displayName="color_label" defaultValue="0">
-      <ColorOption id="0" displayName="color_theme_0" colors="#e60012 #fb5607 #006887 #8338ec #d2d7da" />
+      <ColorOption id="0" displayName="color_theme_0" colors="#e60012 #006887 #d2d7da" />
       <ColorOption id="1" displayName="color_theme_1" colors="#8ecae6 #219ebc #ffb703 #fb8500 #883c3c3c" />
       <ColorOption id="2" displayName="color_theme_2" colors="#ff595e #ffca3a #8ac926 #1982c4 #883c3c3c" />
       <ColorOption id="3" displayName="color_theme_3" colors="#ff0000 #00ff00 #ff00ff #00ffff #883c3c3c" />
@@ -51,7 +51,7 @@
       <!-- Draw a 80x80 blue circle with a (-40,-40) offset to center it -->
       <PartDraw x="-40" y="-40" width="80" height="80">
         <Ellipse x="0" y="0" width="80" height="80">
-          <Fill color="[CONFIGURATION.themeColor.2]" />
+          <Fill color="[CONFIGURATION.themeColor.1]" />
         </Ellipse>
       </PartDraw>
     </Group>
