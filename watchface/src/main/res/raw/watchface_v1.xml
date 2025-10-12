@@ -4,12 +4,10 @@
   <!-- 既存のテーマ設定は残しています（必要なければ UserConfigurations ごと削除可） -->
   <UserConfigurations>
     <ColorConfiguration id="themeColor" displayName="color_label" defaultValue="0">
-      <ColorOption id="0" displayName="color_theme_0" colors="#e60012 #006887 #d2d7da" />
-      <ColorOption id="1" displayName="color_theme_1" colors="#8ecae6 #219ebc #ffb703 #fb8500 #883c3c3c" />
-      <ColorOption id="2" displayName="color_theme_2" colors="#ff595e #ffca3a #8ac926 #1982c4 #883c3c3c" />
-      <ColorOption id="3" displayName="color_theme_3" colors="#ff0000 #00ff00 #ff00ff #00ffff #883c3c3c" />
-      <ColorOption id="4" displayName="color_theme_4" colors="#ff99c8 #fcf6bd #d0f4de #a9def9 #883c3c3c" />
-      <ColorOption id="5" displayName="color_theme_5" colors="#1be7ff #6eeb83 #e4ff1a #ffb800 #883c3c3c" />
+      <ColorOption id="0" displayName="color_theme_0" colors="#E60012 #006887 #D2D7DA" />
+      <ColorOption id="1" displayName="color_theme_1" colors="#006887 #00A59E #A78EC3 #31ACE3 #C9E0B8" />
+      <ColorOption id="2" displayName="color_theme_2" colors="#006887 #00A59E #D9DE00 #99C41E #C9E0B8" />
+      <ColorOption id="3" displayName="color_theme_3" colors="#e60012 #EC8632 #E95D19 #F2A800 #FCD700" />
     </ColorConfiguration>
   </UserConfigurations>
 
@@ -27,10 +25,11 @@
     <!-- ===== 2) Sclera (Offset white circle to appear as a crescent) ===== -->
     <Group x="0" y="0" width="450" height="450" name="sclera_crescent">
       <!-- Rotate the white circle based on minute hand position -->
-      <Transform target="rotation" value="[MINUTE] * 6" />
+      <Transform target="x" value="225 + 80 * cos(rad([MINUTE_SECOND] * 600))" />
+      <Transform target="y" value="225 + 80 * sin(rad([MINUTE_SECOND] * 600))" />
       <PartDraw x="0" y="0" width="450" height="450">
         <!-- Offset from center (225,225) to create crescent shape closer to the edge -->
-        <Ellipse x="75" y="75" width="200" height="200">
+        <Ellipse x="-100" y="-100" width="200" height="200">
           <Fill color="#FFFFFF" />
           <!-- In AOD mode, make it slightly gray -->
           <Variant mode="AMBIENT" target="fillColor" value="#E0E0E0"/>
@@ -40,10 +39,13 @@
 
     <!-- ===== 3) Pupil (Blue) - Animates in a circle around the sclera's center ===== -->
     <!-- Group's (x,y) is updated by expression. Sclera center(175,175) + orbit radius=70 -->
-    <Group x="175" y="175" width="80" height="80" name="pupil_group">
+    <Group x="0" y="0" width="450" height="450" name="pupil_group">
       <!-- Circular motion in normal mode (smooth with SECOND + MILLISECOND) -->
-      <Transform target="x" value="175 + 60 * cos(rad(([SECOND] + [MILLISECOND]/1000.0) * 6))" />
-      <Transform target="y" value="175 + 60 * sin(rad(([SECOND] + [MILLISECOND]/1000.0) * 6))" />
+      <Transform target="x" value="225 + 80 * cos(rad([MINUTE_SECOND] * 600))
+       + 60 * cos(rad([SECOND_MILLISECOND] * 60))" />
+      <Transform target="y" value="225 + 80 * sin(rad([MINUTE_SECOND] * 600))
+      + 60 * sin(rad([SECOND_MILLISECOND] * 60))" />
+
       <!-- Fixed at center in AOD mode (animation stops) -->
       <Variant mode="AMBIENT" target="x" value="175" />
       <Variant mode="AMBIENT" target="y" value="175" />
