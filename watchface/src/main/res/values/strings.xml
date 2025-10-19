@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <resources>
-  <string name="watch_face_name">MykMyk Watch Face</string>
+  <string name="watch_face_name">Co-Myaku</string>
   <!-- TODO: Add color theme labels here -->
   <string name="color_label">Color Theme</string>
   <string name="color_theme_0">Inochi</string>
