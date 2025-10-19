@@ -1,62 +1,43 @@
 <?xml version="1.0"?>
-
 <WatchFace width="450" height="450">
-  <!-- 既存のテーマ設定は残しています（必要なければ UserConfigurations ごと削除可） -->
-  <UserConfigurations>
-    <ColorConfiguration id="themeColor" displayName="color_label" defaultValue="0">
-      <ColorOption id="0" displayName="color_theme_0" colors="#E60012 #006887 #D2D7DA" />
-      <ColorOption id="1" displayName="color_theme_1" colors="#006887 #00A59E #A78EC3 #31ACE3 #C9E0B8" />
-      <ColorOption id="2" displayName="color_theme_2" colors="#006887 #00A59E #D9DE00 #99C41E #C9E0B8" />
-      <ColorOption id="3" displayName="color_theme_3" colors="#e60012 #EC8632 #E95D19 #F2A800 #FCD700" />
-    </ColorConfiguration>
-  </UserConfigurations>
+    <UserConfigurations>
+        <ColorConfiguration id="themeColor" displayName="color_label" defaultValue="0">
+            <ColorOption id="0" displayName="color_theme_0" colors="#E60012 #006887 #D2D7DA" />
+            <ColorOption id="1" displayName="color_theme_1" colors="#006887 #00A59E #A78EC3 #31ACE3 #C9E0B8" />
+            <ColorOption id="2" displayName="color_theme_2" colors="#D9DE00 #006887 #00A59E #99C41E #C9E0B8" />
+            <ColorOption id="3" displayName="color_theme_3" colors="#FCD700 #EC8632 #e60012 #E95D19 #F2A800" />
+        </ColorConfiguration>
+    </UserConfigurations>
+    <Scene>
+        <Group name="outer" x="0" y="0" width="450" height="450">
 
-  <Scene>
+            <PartDraw x="225" y="225" width="450" height="450">
+                <Ellipse x="-225" y="-225" width="450" height="450">
+                    <Fill color="[CONFIGURATION.themeColor.0]"/>
+                </Ellipse>
+            </PartDraw>
 
-    <!-- ===== 1) Outer circle (Red) ===== -->
-    <Group x="0" y="0" width="450" height="450" name="outer_red_circle">
-      <PartDraw x="0" y="0" width="450" height="450">
-        <Ellipse x="25" y="25" width="400" height="400">
-          <Fill color="[CONFIGURATION.themeColor.0]" />
-        </Ellipse>
-      </PartDraw>
-    </Group>
-
-    <!-- ===== 2) Sclera (Offset white circle to appear as a crescent) ===== -->
-    <Group x="0" y="0" width="450" height="450" name="sclera_crescent">
-      <!-- Rotate the white circle based on minute hand position -->
-      <Transform target="x" value="225 + 80 * cos(rad([MINUTE_SECOND] * 600))" />
-      <Transform target="y" value="225 + 80 * sin(rad([MINUTE_SECOND] * 600))" />
-      <PartDraw x="0" y="0" width="450" height="450">
-        <!-- Offset from center (225,225) to create crescent shape closer to the edge -->
-        <Ellipse x="-100" y="-100" width="200" height="200">
-          <Fill color="#FFFFFF" />
-          <!-- In AOD mode, make it slightly gray -->
-          <Variant mode="AMBIENT" target="fillColor" value="#E0E0E0"/>
-        </Ellipse>
-      </PartDraw>
-    </Group>
-
-    <!-- ===== 3) Pupil (Blue) - Animates in a circle around the sclera's center ===== -->
-    <!-- Group's (x,y) is updated by expression. Sclera center(175,175) + orbit radius=70 -->
-    <Group x="0" y="0" width="450" height="450" name="pupil_group">
-      <!-- Circular motion in normal mode (smooth with SECOND + MILLISECOND) -->
-      <Transform target="x" value="225 + 80 * cos(rad([MINUTE_SECOND] * 600))
-       + 60 * cos(rad([SECOND_MILLISECOND] * 60))" />
-      <Transform target="y" value="225 + 80 * sin(rad([MINUTE_SECOND] * 600))
-      + 60 * sin(rad([SECOND_MILLISECOND] * 60))" />
-
-      <!-- Fixed at center in AOD mode (animation stops) -->
-      <Variant mode="AMBIENT" target="x" value="175" />
-      <Variant mode="AMBIENT" target="y" value="175" />
-
-      <!-- Draw a 80x80 blue circle with a (-40,-40) offset to center it -->
-      <PartDraw x="-40" y="-40" width="80" height="80">
-        <Ellipse x="0" y="0" width="80" height="80">
-          <Fill color="[CONFIGURATION.themeColor.1]" />
-        </Ellipse>
-      </PartDraw>
-    </Group>
-
-  </Scene>
+            <Group name="inner" x="225" y="225" width="1" height="1" pivotX="0" pivotY="0">
+                <Transform target="x" value="[ACCELEROMETER_ANGLE_X]/90*180 + 225">
+                    <Animation duration="1"/>
+                </Transform>
+                <Transform target="y" value="[ACCELEROMETER_ANGLE_Y]/90*180 + 225">
+                    <Animation duration="1"/>
+                </Transform>
+                <Variant mode="AMBIENT" target="x" value="225" />
+                <Variant mode="AMBIENT" target="y" value="225" />
+                <PartDraw x="-94" y="-94" width="188" height="188" pivotX="0.5" pivotY="0.5">
+                    <Transform target="angle" value="deg(atan([ACCELEROMETER_ANGLE_Y]/[ACCELEROMETER_ANGLE_X]))">
+                        <Animation duration="0.5"/>
+                    </Transform>
+                    <Ellipse x="0" y="0" width="188" height="188">
+                        <Fill color="#FFFFFF"/>
+                    </Ellipse>
+                    <Ellipse x="94" y="47" width="94" height="94">
+                        <Fill color="[CONFIGURATION.themeColor.1]"/>
+                    </Ellipse>
+                </PartDraw>
+            </Group>
+        </Group>
+    </Scene>
 </WatchFace>
