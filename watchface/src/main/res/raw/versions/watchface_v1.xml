@@ -6,8 +6,8 @@
     <ColorConfiguration id="themeColor" displayName="color_label" defaultValue="0">
       <ColorOption id="0" displayName="color_theme_0" colors="#E60012 #006887 #D2D7DA" />
       <ColorOption id="1" displayName="color_theme_1" colors="#006887 #00A59E #A78EC3 #31ACE3 #C9E0B8" />
-      <ColorOption id="2" displayName="color_theme_2" colors="#006887 #00A59E #D9DE00 #99C41E #C9E0B8" />
-      <ColorOption id="3" displayName="color_theme_3" colors="#e60012 #EC8632 #E95D19 #F2A800 #FCD700" />
+      <ColorOption id="2" displayName="color_theme_2" colors="#D9DE00 #006887 #00A59E #99C41E #C9E0B8" />
+      <ColorOption id="3" displayName="color_theme_3" colors="#FCD700 #EC8632 #e60012 #E95D19 #F2A800" />
     </ColorConfiguration>
   </UserConfigurations>
 
@@ -16,7 +16,7 @@
     <!-- ===== 1) Outer circle (Red) ===== -->
     <Group x="0" y="0" width="450" height="450" name="outer_red_circle">
       <PartDraw x="0" y="0" width="450" height="450">
-        <Ellipse x="25" y="25" width="400" height="400">
+        <Ellipse x="0" y="0" width="450" height="450">
           <Fill color="[CONFIGURATION.themeColor.0]" />
         </Ellipse>
       </PartDraw>
@@ -25,8 +25,13 @@
     <!-- ===== 2) Sclera (Offset white circle to appear as a crescent) ===== -->
     <Group x="0" y="0" width="450" height="450" name="sclera_crescent">
       <!-- Rotate the white circle based on minute hand position -->
-      <Transform target="x" value="225 + 80 * cos(rad([MINUTE_SECOND] * 600))" />
-      <Transform target="y" value="225 + 80 * sin(rad([MINUTE_SECOND] * 600))" />
+      <Transform target="x" value="225 + 90 * cos(rad([MINUTE_SECOND] * 600))" />
+      <Transform target="y" value="225 + 90 * sin(rad([MINUTE_SECOND] * 600))" />
+
+      <!-- Fixed at center in AOD mode (animation stops) -->
+      <Variant mode="AMBIENT" target="x" value="225" />
+      <Variant mode="AMBIENT" target="y" value="225" />
+
       <PartDraw x="0" y="0" width="450" height="450">
         <!-- Offset from center (225,225) to create crescent shape closer to the edge -->
         <Ellipse x="-100" y="-100" width="200" height="200">
@@ -41,14 +46,14 @@
     <!-- Group's (x,y) is updated by expression. Sclera center(175,175) + orbit radius=70 -->
     <Group x="0" y="0" width="450" height="450" name="pupil_group">
       <!-- Circular motion in normal mode (smooth with SECOND + MILLISECOND) -->
-      <Transform target="x" value="225 + 80 * cos(rad([MINUTE_SECOND] * 600))
+      <Transform target="x" value="225 + 90 * cos(rad([MINUTE_SECOND] * 600))
        + 60 * cos(rad([SECOND_MILLISECOND] * 60))" />
-      <Transform target="y" value="225 + 80 * sin(rad([MINUTE_SECOND] * 600))
+      <Transform target="y" value="225 + 90 * sin(rad([MINUTE_SECOND] * 600))
       + 60 * sin(rad([SECOND_MILLISECOND] * 60))" />
 
       <!-- Fixed at center in AOD mode (animation stops) -->
-      <Variant mode="AMBIENT" target="x" value="175" />
-      <Variant mode="AMBIENT" target="y" value="175" />
+      <Variant mode="AMBIENT" target="x" value="225" />
+      <Variant mode="AMBIENT" target="y" value="225" />
 
       <!-- Draw a 80x80 blue circle with a (-40,-40) offset to center it -->
       <PartDraw x="-40" y="-40" width="80" height="80">
