@@ -3,14 +3,15 @@ plugins {
 }
 
 android {
-    namespace = "com.example.codelab"
+    namespace = "com.norihirosunada.comyakuwatch"
     compileSdk = 33
 
     defaultConfig {
-        applicationId = "com.example.codelab"
+        applicationId = "com.norihirosunada.comyakuwatch"
         minSdk = 33
         targetSdk = 33
-        versionCode = 1
+        // https://developer.android.com/training/wearables/packaging?hl=ja#specify-a-version-code
+        versionCode = 331000100
         versionName = "1.0.0"
     }
 
