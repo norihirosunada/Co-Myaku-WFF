@@ -4,14 +4,14 @@ plugins {
 
 android {
     namespace = "com.norihirosunada.comyakuwatch"
-    compileSdk = 33
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.norihirosunada.comyakuwatch"
-        minSdk = 33
-        targetSdk = 33
+        minSdk = 34
+        targetSdk = 34
         // https://developer.android.com/training/wearables/packaging?hl=ja#specify-a-version-code
-        versionCode = 331000100
+        versionCode = 341000100
         versionName = "1.0.0"
     }
 
@@ -26,7 +26,7 @@ android {
             // being removed.
             isShrinkResources = false
 
-            signingConfig = signingConfigs.getByName("debug")
+//            signingConfig = signingConfigs.getByName("debug")
         }
     }
 }
